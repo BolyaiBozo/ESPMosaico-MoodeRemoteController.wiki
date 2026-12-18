@@ -31,6 +31,23 @@ Megjegyzések:
   **a 6600-as MPD-portra nincs szükség**.
 - A szóközt a parancsban `%20`-ként kell küldeni: `set_volume%20-mute`.
 
+## Listák (MPD-parancsok a moOde-on át)
+
+A moOde ezeket nyersen továbbadja az MPD-nek. A válasz JSON, minden MPD-sor egy érték:
+`{"0":"file: USB\/…","1":"Title: …","2":"Pos: 0",…}`. A nem ASCII betűk `\u00e1` alakban jönnek.
+
+| Mire | Parancs | Megjegyzés |
+|---|---|---|
+| Sor állapota | `status` | `song` (0-tól), `playlistlength`, `playlist` (a sor verziója: változáskor nő) |
+| Sor elemei | `playlistinfo 0:50` | tartomány, minden elem `file:` sorral kezdődik |
+| Ugrás | `play 16` | 0-tól számol |
+| Rádióállomások | `lsinfo RADIO` | `playlist: RADIO/<név>.pls` (240 alapállomás) |
+| Állomás a mostani után | `load "RADIO/<név>.pls" 0: +0` | `+0`: közvetlenül az aktuális elem mögé |
+| Mentett listák | `listplaylists` | `playlist: Favorites` stb. |
+| Lista betöltése | `load "<név>"` | `clear` előtte: a sor cseréje |
+
+A szóközös neveket idézőjelbe kell tenni (az URL-ben `%22`), a `+` jelet `%2B`-ként.
+
 ## get_currentsong – helyi szám
 
 ```json

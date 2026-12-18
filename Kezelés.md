@@ -28,6 +28,7 @@ A gyűrűk vékonyak, ujjal nehéz eltalálni őket. Ezért **a lenyomás helye 
 - a borítón belül (sugár < 100 px): lejátszás/szünet
 - 100–147 px: tekerés
 - 147 px-től a szélig: hangerő
+- a hangerőgyűrű alsó rése (a hangerő és az idő felirata, alatta a ☰ jel): **lista**
 - sarkok: gombok
 
 | Tekerés | Hangerő |
@@ -40,6 +41,23 @@ A gyűrűk vékonyak, ujjal nehéz eltalálni őket. Ezért **a lenyomás helye 
 
 Rádiónál felül az állomás neve, alatta az éppen szóló szám, a belső gyűrű szaggatott „ÉLŐ” sáv,
 lent a formátum és a bitráta. Tekerni nem lehet.
+
+## Lista: sor, rádió, mentett listák
+
+A lejátszón **koppints a hangerőgyűrű alsó résére** (a hangerő és az idő felirata, alatta a ☰ jel).
+Felül három fül van:
+
+| Fül | Mit mutat | Koppintás | Hosszú nyomás |
+|---|---|---|---|
+| **Sor** | a lejátszási sor, az éppen szóló kiemelve | onnan folytatódik | – |
+| **Rádió** | a moOde rádióállomásai ábécérendben, elöl az 5 legutóbbi | a mostani szám után jön | azonnal indul |
+| **Listák** | a moOde-ban mentett lejátszási listák | a mostani szám után kerül a sorba | a sort lecseréli, és indul |
+
+- Hosszú sornál az aktuális szám körüli 260 elem látszik.
+- A sorok adagokban jelennek meg: az első néhány azonnal, a többi görgetés közben töltődik alá.
+- Nyitott listánál a kiemelés követi a lejátszást; ha a sor megváltozik, a lista frissül.
+- Ha a sor üres vagy nem szól semmi, a választott állomás/lista a sor végére kerül, és elindul.
+- Rádió után a sor többi eleme nem indul magától (az élő adásnak nincs vége); a Sor fülön visszaugorhatsz.
 
 ## Beállítások
 
