@@ -50,7 +50,7 @@ A logot USB–soros átalakítón keresztül lehet olvasni (lásd [[Hardver]]):
 idf.py -p COM12 monitor
 ```
 
-Kilépés: **Ctrl+]**. Fájlba mentés: **Ctrl+T**, majd **Ctrl+L**.
+Kilépés: **Ctrl+]** (magyar billentyűzeten inkább **Ctrl+T**, majd **Ctrl+X**). Fájlba mentés: **Ctrl+T**, majd **Ctrl+L**.
 
 ## Gyári firmware visszaállítása
 

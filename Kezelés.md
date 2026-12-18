@@ -66,6 +66,25 @@ A jelszót a billentyűzettel kell megadni (a látványterv szerint):
   és közben a háttérben tovább próbálkozik.
 - Ha a Wi-Fi megvan, de a moOde nem érhető el, a lejátszó ezt írja ki: „A moOde nem érhető el”.
 
+## Sötétítés és kikapcsolás
+
+| Állapot | Mikor | Mi történik |
+|---|---|---|
+| Sötétítve | 15 mp tétlenség után | fényerő 80 % → 15 %; érintésre visszaáll, a gombok működnek |
+| Kikapcsolva | 30 mp után | kijelző ki, nincs rajzolás, nincs moOde-lekérdezés, Wi-Fi takarékos mód |
+
+**Ébresztés:**
+- **érintés** – az ébresztő érintés nem jut el a gombokhoz, így nem indít el és nem állít le semmit;
+- **felemelés / megmozdítás** (gyorsulásmérő, kb. 0,25 g változás);
+- ébredéskor azonnal frissül az állapot a moOde-ból.
+
+**Kijelzővel lefelé** letéve azonnal kikapcsol (és szünetel a zene).
+
+Nem kapcsol ki, amíg húzod a gyűrűt, a Wi-Fi-lista vagy a billentyűzet van nyitva, illetve az induló képernyőn.
+
+**Beállítás:** Beállítások → **Kijelző** – koppintásonként vált: 10/20 mp, 15/30 mp, 30/60 mp, 1/2 perc,
+mindig bekapcsolva. A választás megmarad újraindítás után is.
+
 ## Lefordítás beállítása
 
 `main/imu.c`:

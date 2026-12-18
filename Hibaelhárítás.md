@@ -17,6 +17,7 @@ A fejlesztés közben előjött hibák és megoldásuk.
 
 | Hiba | Megoldás |
 |---|---|
+| A monitorból nem lehet kilépni Ctrl+]-vel | Magyar billentyűzeten a `]` AltGr+G. Kilépés: **Ctrl+T**, majd **Ctrl+X**. |
 | `Could not open COM7` | A lap nincs letöltő módban (BOOT nyomva + POWER). |
 | A monitor nem találja a portot feltöltés után | A letöltő mód portja eltűnik, amikor a program elindul. A log az UART-on van – lásd [[Hardver]]. |
 | A hello_world-nél nincs kiírás | Az USB CDC konzol ezen a chipen nem választható, a log az UART-ra megy. |
@@ -33,6 +34,7 @@ A fejlesztés közben előjött hibák és megoldásuk.
 | Üres cím/előadó | A moOde-ban a **Metadata file** ki van kapcsolva. |
 | Nincs borító | PNG-borító (pl. a moOde alapértelmezettje) – a v0.2 csak JPEG-et jelenít meg. |
 | Fel van cserélve a piros és a kék a borítón | `cover.c` `rgb565()`: a `p[0]` és `p[2]` sorrendjét kell megcserélni. |
+| Kikapcsolás után nem ébred fel (a logban `mozgás … -> ébresztés`, de nincs `pwr: kijelző be`) | A `bsp_display_off()` altatja a kijelzőt, nincs TE jel, a rajzoló taszk elakad. Helyette 0 fényerő (v0.3-ban javítva). |
 | Fordítva működik a lefordítás | `imu.c`: `IMU_UP_SIGN` = `-1.0f` |
 | `TE window too small` a logban | Lassú képkocka-küldés, lásd [[BSP kijelzőjavítás|BSP-kijelzőjavítás]]. Ártalmatlan. |
 

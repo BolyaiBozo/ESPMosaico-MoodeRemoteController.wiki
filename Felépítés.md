@@ -9,7 +9,7 @@
 | `moode.c` | moOde-kliens taszk: mDNS-feloldás, parancssor, `get_currentsong` lekérdezés |
 | `cover.c` | borító-taszk: letöltés, JPEG-dekódolás, 200×200-as borító és 480×480-as elmosott háttér |
 | `wifi_mgr.c` | Wi-Fi: csatlakozás, újrapróbálás, keresés |
-| `imu.c` | lefordítás-érzékelés a BMI270-nel |
+| `imu.c` | lefordítás-érzékelés, ébresztés mozgásra (BMI270) |
 | `settings.c` | SSID, jelszó, moOde-cím az NVS-ben (`moode_rc` névtér) |
 | `logo_img.c` | a logó ARGB8888 képként (SVG-ből generálva) |
 | `fonts/inter_sb.ttf` | beágyazott betűtípus, futás közben renderelve (LVGL Tiny TTF) |
@@ -36,6 +36,22 @@ Az LVGL-objektumokat **csak az LVGL taszk** módosítja. A többi taszk csak „
 
 A felületről jövő parancsok egy FreeRTOS-sorba kerülnek (`moode_cmd()`), a `moode` taszk küldi el őket,
 majd azonnal frissíti az állapotot. A hangerőt húzás közben legfeljebb 150 ms-onként küldi.
+
+## Energiagazdálkodás
+
+Az `apply_timer` minden futáskor meghívja a `pwr_tick()`-et, ami az LVGL tétlenségi idejéből
+(`lv_display_get_inactive_time`) dönt: **BE → SÖTÉTÍTVE → KI**.
+
+- **KI:** fényerő 0 (`bsp_display_brightness_set(0)`), `lv_display_enable_invalidation(false)`, `moode_set_active(false)`
+  (a moOde-taszk nem kérdez le, csak parancsra fut), `esp_wifi_set_ps(WIFI_PS_MAX_MODEM)`.
+- **Ébresztés érintésre:** a `lv_layer_top()`-on egy átlátszó „pajzs” nyeli el az első érintést,
+  elengedéskor eltűnik – így az ébresztő érintés nem nyom meg gombot.
+- **Ébresztés mozgásra:** az `imu.c` a gyorsulás változásából `ui_request_wake()`-et kér;
+  lefordításnál `ui_request_sleep()`-et.
+- A kérések csak jelzők; a kijelzőt mindig az LVGL taszk kapcsolja.
+- **Miért nem `bsp_display_off()`?** Az a kijelzőt alvó módba is teszi (Sleep In), ilyenkor nincs TE jel,
+  és a rajzoló taszk ráakad – így az ébresztési kérést sem dolgozza fel senki. AMOLED-en a 0 fényerő
+  teljesen fekete; a kijelzővezérlő fut tovább, de rajzolás és SPI-forgalom nincs.
 
 ## Betűk
 

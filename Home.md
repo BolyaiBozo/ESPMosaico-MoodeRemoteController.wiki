@@ -29,4 +29,4 @@
 | Kijelző | 2,16" 480×480 AMOLED, érintős |
 | Keretrendszer | ESP-IDF release/v6.2, Mosaico BSP, LVGL 9 |
 | moOde | 10.3.8-on tesztelve, HTTP-felületen keresztül |
-| Verzió | v0.2.1 |
+| Verzió | v0.3 |

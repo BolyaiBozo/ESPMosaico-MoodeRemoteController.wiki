@@ -15,12 +15,16 @@
 - Lefordításra szünet, visszafordításra folytatás
 - Javítva: folyamatosan járó rezgőmotor
 
+**v0.3**
+- Kijelző sötétítése és kikapcsolása tétlenség után (állítható), ébresztés érintésre és felemelésre
+- Kikapcsolva nincs lekérdezés, a Wi-Fi takarékos módban van
+
 **v0.2.1**
 - Javítva: a moOde HTML-kódolt karakterei (pl. „Sweat &amp;amp; Tears” → „Sweat & Tears”)
 
 ## Tervben
 
-- [ ] Kijelző-sötétítés és alvás (a 65 mAh akku miatt), ébresztés felemelésre (IMU)
+- [ ] Mély alvás hosszabb tétlenség után (ébresztő láb és Wi-Fi-újracsatlakozás kérdése)
 - [ ] Gyorsabb képernyőfrissítés (a teljes képkocka most kb. 0,2 mp)
 - [ ] PNG-borító
 - [ ] Magyar QWERTZ billentyűzet
