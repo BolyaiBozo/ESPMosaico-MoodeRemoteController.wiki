@@ -1,0 +1,3 @@
+ESPMosaico-MoodeRemoteController
+Copyright © 2026 Bozó Balázs. A projekt forráskódja és dokumentációja az [Apache License 2.0](https://github.com/BolyaiBozo/BolyaiHome/blob/main/LICENSE) alatt érhető el.
+[🏠 Kezdőlap](https://github.com/BolyaiBozo/ESPMosaico-MoodeRemoteController/wiki/Home) • [📦 GitHub Repó](https://github.com/BolyaiBozo/ESPMosaico-MoodeRemoteController/) • [🐛 Hibabejelentés (Issues)](https://github.com/BolyaiBozo/ESPMosaico-MoodeRemoteController/issues)
